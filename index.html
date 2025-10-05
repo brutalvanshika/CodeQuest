@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuest - Gamified Python Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/material.min.css">
+</head>
+<body class="theme-dark">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">CodeQuest</span>
+            </div>
+            <nav class="nav">
+                <div class="user-stats">
+                    <div class="stat">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="streak">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="xp">0 XP</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value" id="badges">0</span>
+                    </div>
+                </div>
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn active" data-theme="dark">🌙</button>
+                    <button class="theme-btn" data-theme="pink">💖</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Sidebar - Challenge List -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Quests</h2>
+                <div class="progress-overview">
+                    <span id="completed-count">0</span> / 50
+                </div>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search" placeholder="🔍 Search challenges...">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="basic">Basic</button>
+                <button class="filter-tab" data-filter="intermediate">Intermediate</button>
+                <button class="filter-tab" data-filter="advanced">Advanced</button>
+            </div>
+            <div class="challenge-list" id="challenge-list">
+                <!-- Challenges will be dynamically loaded -->
+            </div>
+        </aside>
+
+        <!-- Challenge Workspace -->
+        <section class="workspace">
+            <div class="challenge-header">
+                <div class="challenge-info">
+                    <div class="challenge-meta">
+                        <span class="difficulty-badge" id="difficulty-badge">Basic</span>
+                        <span class="challenge-number" id="challenge-number">Quest #1</span>
+                    </div>
+                    <h1 class="challenge-title" id="challenge-title">Select a challenge to begin</h1>
+                </div>
+                <button class="ai-buddy-btn" id="ai-buddy-btn">
+                    <span class="buddy-icon">🤖</span>
+                    <span>Ask AI Buddy</span>
+                </button>
+            </div>
+
+            <div class="challenge-description" id="challenge-description">
+                <p>Welcome to CodeQuest! Choose a challenge from the sidebar to start your Python learning adventure.</p>
+            </div>
+
+            <div class="keywords" id="keywords">
+                <!-- Keywords will appear here -->
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>✨ Code Editor</span>
+                    <div class="editor-actions">
+                        <button class="btn-action" id="reset-code">🔄 Reset</button>
+                        <button class="btn-primary" id="run-code">▶️ Run Code</button>
+                    </div>
+                </div>
+                <textarea id="code-editor"># Write your Python code here
+print("Hello, CodeQuest!")
+</textarea>
+            </div>
+
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span>💻 Terminal Output</span>
+                    <button class="btn-action" id="clear-output">Clear</button>
+                </div>
+                <div class="terminal" id="terminal">
+                    <div class="terminal-line">Ready to run your code...</div>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button class="btn-submit" id="submit-solution">✅ Submit Solution</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Buddy Modal -->
+    <div class="modal" id="ai-buddy-modal">
+        <div class="modal-content buddy-modal">
+            <div class="modal-header">
+                <h2>🤖 AI Coding Buddy</h2>
+                <button class="close-btn" id="close-buddy">&times;</button>
+            </div>
+            <div class="buddy-chat" id="buddy-chat">
+                <div class="buddy-message">
+                    <div class="buddy-avatar">🤖</div>
+                    <div class="message-bubble">
+                        Hey there! I'm your AI Coding Buddy! Ask me anything about this challenge, Python concepts, or if you need a hint. I'm here to help! 🚀
+                    </div>
+                </div>
+            </div>
+            <div class="buddy-input">
+                <input type="text" id="buddy-input" placeholder="Ask me anything...">
+                <button id="send-buddy">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-modal">
+            <div class="success-animation">🎉</div>
+            <h2>Quest Complete!</h2>
+            <div class="rewards">
+                <div class="reward">
+                    <span class="reward-icon">⭐</span>
+                    <span class="reward-text">+<span id="xp-earned">0</span> XP</span>
+                </div>
+            </div>
+            <div class="success-actions">
+                <button class="btn-primary" id="next-challenge">Next Challenge →</button>
+                <button class="btn-action" id="close-success">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+    <script src="challenges.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
